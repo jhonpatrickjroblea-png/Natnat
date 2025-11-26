@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fancy Shoes</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; }
+        header { background: #1e90ff; padding: 20px; text-align: center; font-size: 30px; font-weight: bold; }
+        nav { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
+
+        nav button { padding: 12px 18px; background: #1e90ff; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; }
+        nav button:hover { background: #4ea8ff; }
+
+        .section { display: none; padding: 20px; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; }
+
+        .product { background: #222; padding: 15px; border-radius: 10px; width: 260px; text-align: center; box-shadow: 0 0 10px #000; margin: 10px; }
+        .product img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+
+        .buy-btn { margin-top: 10px; padding: 10px 16px; background: #1e90ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .buy-btn:hover { background: #4ea8ff; }
+    </style>
+</head>
+<body>
+<header>One And Only One Shoe Store</header>
+
+<nav>
+    <button onclick="showSection('nike')">Nike</button>
+    <button onclick="showSection('jordan')">Jordan</button>
+</nav>
+
+<!-- NIKE SECTION -->
+<div id="nike" class="section">
+    <h2>Nike Collection</h2>
+    <div class="container">
+
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026687.jpg">
+            <h3>Nike Air Force 1</h3>
+            <p>$599</p>
+            <button class="buy-btn" onclick="buy('Nike Air Force 1', 4000)">Buy</button>
+        </div>
+
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026688.jpg">
+            <h3>Nike Dunk Panda</h3>
+            <p>$799</p>
+            <button class="buy-btn" onclick="buy('Nike Dunk Panda', 5000)">Buy</button>
+        </div>
+
+        <!-- NEW NIKE SHOE 1 -->
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026691.jpg">
+            <h3>Nike Air Max 270</h3>
+            <p>$899</p>
+            <button class="buy-btn" onclick="buy('Nike Air Max 270', 5500)">Buy</button>
+        </div>
+
+        <!-- NEW NIKE SHOE 2 -->
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026692.jpg">
+            <h3>Nike Air Jordan 4 Military Black</h3>
+            <p>$1,299</p>
+            <button class="buy-btn" onclick="buy('Air Jordan 4 Military Black', 7000)">Buy</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- JORDAN SECTION -->
+<div id="jordan" class="section">
+    <h2>Jordan Collection</h2>
+    <div class="container">
+
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026689.jpg">
+            <h3>Jordan 1 Travis Scott Fragment</h3>
+            <p>$1,999</p>
+            <button class="buy-btn" onclick="buy('Jordan 1 Travis Scott Fragment', 1999)">Buy</button>
+        </div>
+
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026690.jpg">
+            <h3>Jordan 1 Travis Scott Olive</h3>
+            <p>$3,999</p>
+            <button class="buy-btn" onclick="buy('Jordan 1 Travis Scott Olive', 2999)">Buy</button>
+        </div>
+
+        <!-- NEW JORDAN SHOE 1 -->
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026693.jpg">
+            <h3>Jordan 4 Bred Reimagined</h3>
+            <p>$1,499</p>
+            <button class="buy-btn" onclick="buy('Jordan 4 Bred Reimagined', 8500)">Buy</button>
+        </div>
+
+        <!-- NEW JORDAN SHOE 2 -->
+        <div class="product">
+            <img src="https://uploads.onecompiler.io/445ebz7hv/445tmeyww/1000026694.jpg">
+            <h3>Jordan 1 Chicago Lost & Found</h3>
+            <p>$1,899</p>
+            <button class="buy-btn" onclick="buy('Jordan 1 Chicago Lost & Found', 9500)">Buy</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showSection(id) {
+    document.getElementById('nike').style.display = 'none';
+    document.getElementById('jordan').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+}
+
+function buy(item, price) {
+    let name = prompt("Enter your name:");
+    if (!name) return alert("Purchase cancelled.");
+
+    let address = prompt("Enter your address:");
+    if (!address) return alert("Purchase cancelled.");
+
+    let payment = prompt("Payment method? (GCash / COD)");
+    if (!payment) return alert("Purchase cancelled.");
+
+    alert(
+        "ORDER CONFIRMED!" +
+        "\nItem: " + item +
+        "\nPrice: ₱" + price +
+        "\nName: " + name +
+        "\nAddress: " + address +
+        "\nPayment: " + payment
+    );
+}
+</script>
+
+</body>
+</html>
